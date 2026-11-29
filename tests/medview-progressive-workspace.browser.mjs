@@ -1,6 +1,7 @@
 // Run from the repository root: node tests/medview-progressive-workspace.browser.mjs
 // Requires Chrome (override CHROME_PATH if needed). All API responses are intercepted test fixtures.
 // --filters-only verifies reset behavior on /med-view using the current API contract.
+// --export-only verifies XLSX export on /med-view using the Settlements API contract.
 // --live-only verifies the current production UI without the legacy standalone demo routes.
 import { spawn } from "node:child_process";
 import { mkdtemp } from "node:fs/promises";
@@ -160,7 +161,17 @@ try {
       body: Buffer.from(JSON.stringify(result)).toString("base64"),
     });
   const filtersOnly = process.argv.includes("--filters-only");
-  if (filtersOnly) {
+  if (process.argv.includes("--export-only")) {
+    const { runCompletedCasesExportScenario } = await import("./medview-completed-cases-export.scenario.mjs");
+    await runCompletedCasesExportScenario({
+      send,
+      evaluate,
+      until,
+      pause,
+      check,
+      intercept: (handler) => { onRequest = handler; },
+    });
+  } else if (filtersOnly) {
     await (await import("./medview-filter-reset.scenario.mjs")).runFilterResetScenario({
       send,
       evaluate,

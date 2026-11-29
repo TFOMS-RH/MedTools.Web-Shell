@@ -558,9 +558,9 @@ export const runFilterResetScenario = async ({
   await waitForResults(8);
   const uidFilters = resultBodies()[7].filters.internalService;
   check("apply sends numeric UID arrays including the last uncommitted value " + JSON.stringify(uidFilters),
-    JSON.stringify(uidFilters.patientUid) === "[4711,1002]" &&
-    JSON.stringify(uidFilters.medicalCaseUid) === "[2001]" &&
-    JSON.stringify(uidFilters.completedCaseUid) === "[3001,3002]" &&
-    JSON.stringify(uidFilters.invoiceUid) === "[4001]" &&
+    JSON.stringify(uidFilters.patientUids) === "[4711,1002]" &&
+    JSON.stringify(uidFilters.medicalCaseUids) === "[2001]" &&
+    JSON.stringify(uidFilters.completedCaseUids) === "[3001,3002]" &&
+    JSON.stringify(uidFilters.invoiceUids) === "[4001]" &&
     uidFilters.invoiceBillingYear === "2025");
 };
