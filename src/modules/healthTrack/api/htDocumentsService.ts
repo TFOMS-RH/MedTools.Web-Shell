@@ -66,4 +66,14 @@ export const htDocumentsService = {
   deleteDocument: async (id: number): Promise<void> => {
     await apiClient.delete(`health-track/documents/${id}`);
   },
+
+  enrichDocumentsBatch: async (documentIds: number[]): Promise<any> => {
+    const response = await apiClient.post(
+      "health-track/documents/enrich-batch",
+      { documentIds }
+    );
+    return response.data;
+  },
+
+
 };

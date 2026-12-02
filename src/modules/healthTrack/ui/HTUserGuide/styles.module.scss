@@ -1,0 +1,63 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--mt-space-4) var(--mt-space-6);
+  border-bottom: 1px solid var(--mt-surface-subtle);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--mt-font-title);
+  font-weight: var(--fw-semibold);
+  color: var(--mt-text-primary);
+}
+
+.content {
+  padding: var(--mt-space-6);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mt-space-3);
+
+  h3 {
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    color: var(--mt-text-primary);
+    margin-top: var(--mt-space-4);
+  }
+
+  p {
+    font-size: var(--mt-font-body);
+    color: var(--mt-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  ul {
+    padding-left: var(--mt-space-5);
+    margin: 0;
+    color: var(--mt-text-secondary);
+    
+    li {
+      margin-bottom: var(--mt-space-2);
+      line-height: 1.6;
+    }
+  }
+
+  
+}
+
+.guideRoot {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--mt-space-2); // Такой же паддинг, как у HTTabCards
+  border-radius: var(--mt-radius-card);
+  background: var(--mt-surface);
+  display: flex;
+  align-items: stretch;
+}

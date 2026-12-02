@@ -1,3 +1,6 @@
+// ==========================================
+// modules/healthTrack/features/import/HTImportForm/HTImportForm.tsx
+// ==========================================
 import { useCallback, useEffect, useMemo, useState } from "react";
 import LinearProgress from "@mui/material/LinearProgress";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
@@ -12,6 +15,8 @@ import { HTDocumentTypeBadge } from "../../../ui/HTDocumentTypeBadge/HTDocumentT
 
 import { useImportMutation } from "../../../hooks/useImportMutation";
 import { useHTNotify } from "../../../hooks/useHTNotify";
+import { useQueryClient } from "@tanstack/react-query";
+import { HT_DOCUMENTS_QUERY_KEYS } from "../../../hooks/useDocumentsQueries";
 
 import { parseHTFileName } from "../../../utils/htFileNameParser";
 
@@ -19,37 +24,31 @@ import type { HTImportDisplayResult } from "../../../types/htImport";
 
 import styles from "./styles.module.scss";
 
-
 interface HTImportFormProps {
-
   onGoToDocument: (documentId: number) => void;
 }
 
-
 export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
-
   const [file, setFile] = useState<File | null>(null);
   const [period, setPeriod] = useState("");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<HTImportDisplayResult | null>(null);
+
   const importMutation = useImportMutation();
   const notify = useHTNotify();
-
+  const queryClient = useQueryClient();
 
   const parseResult = useMemo(() => {
     if (!file) return null;
     return parseHTFileName(file.name);
   }, [file]);
 
-
   useEffect(() => {
     if (!parseResult) return;
-
     if (parseResult.isValid) {
       if (parseResult.period) setPeriod(parseResult.period);
     }
   }, [parseResult]);
-
 
   const canSubmit = useMemo(() => {
     if (!file) return false;
@@ -59,12 +58,10 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
     return true;
   }, [file, parseResult, period]);
 
-
   const handleFileChange = useCallback((selected: File | null) => {
     setFile(selected);
     setResult(null);
     setProgress(0);
-
     if (!selected) {
       setPeriod("");
     }
@@ -89,7 +86,7 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
         request: {
           file,
           period: period.trim(),
-          hospitalCode: null,   // бэк возьмёт organization_code из токена
+          hospitalCode: null,
         },
         onProgress: setProgress,
       },
@@ -100,27 +97,29 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
             documentId: r.documentId,
             fileName: file.name,
             fileType: parseResult.fileType,
-            recordsCount: r.recordsCount,
-            updatedCount: r.updatedCount,
-            warnings: r.warnings,
           });
 
           notify.success(
-            `Импортировано ${r.recordsCount.toLocaleString("ru-RU")} записей`,
+            "Файл принят. Обработка идёт в фоне — следите за статусом в «Документах».",
           );
+
+          // Инвалидируем кэш документов, чтобы новый (Queued) появился в списке
+          queryClient.invalidateQueries({
+            queryKey: HT_DOCUMENTS_QUERY_KEYS.all,
+          });
         },
         onError: (err) => {
           setResult({
             status: "error",
             fileName: file.name,
-            errorMessage: "Не удалось импортировать файл",
+            errorMessage: "Не удалось отправить файл на сервер",
           });
 
           notify.errorFrom(err, "Ошибка импорта");
         },
       },
     );
-  }, [file, parseResult, period, importMutation, notify]);
+  }, [file, parseResult, period, importMutation, notify, queryClient]);
 
   const handleReset = useCallback(() => {
     setFile(null);
@@ -129,8 +128,8 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
     setResult(null);
   }, []);
 
-
-  const isUploading = importMutation.isPending && result?.status === "uploading";
+  const isUploading =
+    importMutation.isPending && result?.status === "uploading";
 
   return (
     <section className={styles.formRoot}>
@@ -203,7 +202,11 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
       {isUploading && (
         <div className={styles.progressBlock} role="status" aria-live="polite">
           <LinearProgress
-            variant={progress > 0 && progress < 100 ? "determinate" : "indeterminate"}
+            variant={
+              progress > 0 && progress < 100
+                ? "determinate"
+                : "indeterminate"
+            }
             aria-label="Загрузка файла"
             value={progress}
             sx={{
@@ -216,9 +219,11 @@ export const HTImportForm = ({ onGoToDocument }: HTImportFormProps) => {
             }}
           />
           <span className={styles.progressLabel}>
-            {progress === 0 ? "Загрузка файла…" : progress < 100
-              ? `Загрузка… ${progress}%`
-              : "Обработка на сервере…"}
+            {progress === 0
+              ? "Загрузка файла…"
+              : progress < 100
+                ? `Загрузка… ${progress}%`
+                : "Обработка на сервере…"}
           </span>
         </div>
       )}

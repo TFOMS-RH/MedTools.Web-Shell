@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   useCheckDocumentMutation,
   useDeleteDocumentMutation,
+  useEnrichDocumentsMutation,
   useDocumentsQuery,
 } from "../../hooks/useDocumentsQueries";
 import { useAuthStore } from "../../../auth/stores/authStore";
@@ -77,6 +78,8 @@ export const HTDocumentsTab = ({
   const [pageSize, setPageSize] = useState(50);
 
 
+  
+
   const [openDocumentId, setOpenDocumentId] = useState<number | null>(null);
 
   const [deleteTarget, setDeleteTarget] = useState<HTDocumentListItem | null>(
@@ -114,6 +117,7 @@ export const HTDocumentsTab = ({
 
   const checkOneMutation = useCheckDocumentMutation();
   const deleteMutation = useDeleteDocumentMutation();
+  const enrichMutation = useEnrichDocumentsMutation();
 
 
   const items = pagedResult?.items ?? [];
@@ -135,6 +139,17 @@ export const HTDocumentsTab = ({
       notify.success("Данные обновлены");
     }
   }, [refetchList, notify]);
+
+  const handleEnrich = useCallback((doc: HTDocumentListItem) => {
+  if (doc.status !== "Ready") {
+    notify.warning("Обогащение доступно только для документов в статусе «Готов»");
+    return;
+  }
+  enrichMutation.mutate([doc.id], {
+    onSuccess: () => notify.success(`Документ «${doc.fileName}» обогащён`),
+    onError: (err) => notify.errorFrom(err, "Ошибка обогащения"),
+  });
+}, [enrichMutation, notify]);
 
   const handleApplyFilters = useCallback(() => {
     setAppliedFilters(filters);
@@ -188,6 +203,10 @@ export const HTDocumentsTab = ({
 
   const handleDownloadResponse = useCallback(
     async (doc: HTDocumentListItem) => {
+      if (doc.status === "Error" || doc.status === "Uploaded" || doc.status === "Queued") {
+        notify.warning("Скачивание ответа доступно только для проверенных документов.");
+        return;
+      }
       try {
         const endpoint =
           doc.fileType === "DSPN"
@@ -276,6 +295,8 @@ export const HTDocumentsTab = ({
     [totalPages],
   );
 
+  
+
   const handlePageSizeChange = useCallback((size: number) => {
     setPageSize(size);
     setPage(1);
@@ -357,6 +378,7 @@ export const HTDocumentsTab = ({
           isLoading={isLoadingAny}
           isError={isError}
           isRefreshing={isFetching && !isLoading}
+          onEnrich={handleEnrich}
         />
       </section>
 
@@ -366,6 +388,7 @@ export const HTDocumentsTab = ({
         onCheck={handleCheckOne}
         onDownloadResponse={handleDownloadResponse}
         actionInProgress={isLoadingAny}
+        onEnrich={handleEnrich}
       />
 
       <HTConfirmDialog
