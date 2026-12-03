@@ -1,0 +1,211 @@
+.paper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--mt-text-primary);
+  font-family: var(--mt-font-family);
+  font-size: var(--mt-font-body);
+}
+
+.header,
+.toolbar,
+.footer {
+  flex-shrink: 0;
+  padding-inline: var(--mt-space-6);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mt-space-3);
+  padding-block: var(--mt-space-6) var(--mt-space-4);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+  }
+
+  p {
+    margin-block-start: var(--mt-space-2);
+    color: var(--mt-text-secondary);
+    line-height: 1.5;
+  }
+}
+
+.closeButton:global(.MuiIconButton-root) {
+  color: var(--mt-text-secondary);
+
+  &:hover { background: var(--mt-canvas); }
+  &:global(.Mui-disabled) { color: var(--mt-text-tertiary); }
+}
+
+.toolbar {
+  display: grid;
+  gap: var(--mt-space-2);
+  padding-bottom: var(--mt-space-3);
+
+  :global(.MuiFilledInput-root) {
+    background: var(--mt-canvas);
+  }
+}
+
+.selectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mt-space-2);
+}
+
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 var(--mt-space-6) var(--mt-space-4);
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mt-space-3);
+  padding-block: var(--mt-space-4);
+  color: var(--mt-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.group {
+  padding: var(--mt-space-2);
+  border-radius: var(--mt-radius-inner);
+  background: var(--mt-canvas);
+
+  & + & { margin-top: var(--mt-space-3); }
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+
+  h3 {
+    flex: 1;
+    min-width: 0;
+    font-size: inherit;
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.groupToggle:global(.MuiButtonBase-root) {
+  width: 100%;
+  min-height: 40px;
+  justify-content: space-between;
+  gap: var(--mt-space-2);
+  padding-inline: var(--mt-space-2);
+  border-radius: var(--radius-l);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  &:hover { background: var(--mt-surface-subtle); }
+  &[aria-expanded="true"] svg { transform: rotate(180deg); }
+  svg { flex-shrink: 0; }
+}
+
+.groupColumns:not([hidden]) {
+  display: grid;
+  padding-top: var(--mt-space-1);
+}
+
+.column:global(.MuiFormControlLabel-root) {
+  min-height: 40px;
+  margin: 0;
+  padding-inline-end: var(--mt-space-2);
+  border-radius: var(--radius-l);
+
+  &:hover { background: var(--mt-surface-subtle); }
+
+  :global(.MuiFormControlLabel-label) {
+    min-width: 0;
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+}
+
+.checkbox:global(.MuiCheckbox-root) {
+  margin-inline-end: var(--mt-space-1);
+  color: var(--mt-text-secondary);
+
+  &:global(.Mui-checked),
+  &:global(.MuiCheckbox-indeterminate) { color: var(--mt-medview-accent); }
+  &:global(.Mui-disabled) { color: var(--mt-text-tertiary); }
+}
+
+.button:global(.MuiButton-root) {
+  min-height: 36px;
+  padding-inline: var(--mt-space-3);
+  border-radius: var(--mt-radius-control);
+  border-color: var(--border-default);
+  color: var(--mt-text-primary);
+  font-family: var(--mt-font-family);
+  font-size: var(--mt-font-body);
+  font-weight: var(--fw-semibold);
+  text-transform: none;
+
+  &:hover { background: var(--mt-canvas); }
+  &:global(.Mui-disabled) { color: var(--mt-text-tertiary); }
+}
+
+.primaryButton:global(.MuiButton-root) {
+  width: 100%;
+  min-height: 44px;
+  background: var(--mt-medview-accent);
+  color: var(--mt-surface);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--mt-medview-accent) 88%, var(--mt-text-primary));
+    box-shadow: none;
+  }
+
+  &:global(.Mui-disabled) {
+    background: var(--mt-surface-subtle);
+    color: var(--mt-text-secondary);
+  }
+
+  :global(.MuiButton-loadingIndicator) { color: var(--mt-text-secondary); }
+}
+
+.button,
+.closeButton,
+.groupToggle,
+.checkbox {
+  &:global(.Mui-focusVisible) {
+    outline: 2px solid var(--mt-medview-accent);
+    outline-offset: -2px;
+  }
+}
+
+.footer {
+  display: grid;
+  gap: var(--mt-space-2);
+  padding-block: var(--mt-space-3) var(--mt-space-5);
+  border-top: 1px solid var(--mt-surface-subtle);
+  color: var(--mt-text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .header,
+  .toolbar,
+  .scrollArea,
+  .footer {
+    padding-inline: var(--mt-space-4);
+  }
+
+  .header { padding-top: var(--mt-space-4); }
+}

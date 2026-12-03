@@ -1,4 +1,5 @@
 import apiClient from "../../../shared/api/client/apiClient";
+import { getDownloadFileName, saveBlobFile } from "../../../shared/helpers/saveBlobFile";
 // Результат скачивания.
 
 export interface DownloadBlobResult {
@@ -45,30 +46,6 @@ const parseErrorResponse = (data: unknown): string | undefined => {
 
   return undefined;
 };
-const parseFileNameFromDisposition = (
-  disposition: string | undefined,
-): string | undefined => {
-  if (!disposition) return undefined;
-
-  // Сначала ищем filename* (расширенный формат)
-  const extendedMatch = /filename\*\s*=\s*UTF-8''([^;]+)/i.exec(disposition);
-  if (extendedMatch && extendedMatch[1]) {
-    try {
-      return decodeURIComponent(extendedMatch[1].trim().replace(/^["']|["']$/g, ""));
-    } catch {
-      // ignore
-    }
-  }
-
-  // Потом обычный filename
-  const match = /filename\s*=\s*["']?([^"';]+)["']?/i.exec(disposition);
-  if (match && match[1]) {
-    return match[1].trim();
-  }
-
-  return undefined;
-};
-
 export const downloadBlob = async (
   options: DownloadBlobOptions,
 ): Promise<DownloadBlobResult> => {
@@ -133,19 +110,12 @@ export const downloadBlob = async (
       | string
       | undefined;
     const fileName =
-      parseFileNameFromDisposition(disposition) ?? fallbackFileName;
+      getDownloadFileName(disposition) ?? fallbackFileName;
 
 
     // 4. Сохраняем blob как файл.
 
-    const blobUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    saveBlobFile(blob, fileName);
 
     return {
       success: true,

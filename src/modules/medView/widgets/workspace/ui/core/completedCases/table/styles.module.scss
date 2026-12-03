@@ -1,4 +1,4 @@
-﻿.CompletedCasesTableRoot {
+.CompletedCasesTableRoot {
   --mt-table-accent: var(--mt-medview-accent);
   --mt-table-selection-bg: color-mix(
     in srgb,
@@ -43,6 +43,15 @@
       line-height: 1.4;
     }
   }
+}
+
+.tableActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mt-space-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pagination {
@@ -184,7 +193,7 @@
   }
 
   .titleGroup,
-  .pagination {
+  .tableActions {
     width: 100%;
   }
 

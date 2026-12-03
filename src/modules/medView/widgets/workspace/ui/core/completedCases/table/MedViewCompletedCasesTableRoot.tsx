@@ -5,6 +5,7 @@ import { useMedViewFiltersStore } from "../../../../../filters/model/stores/useM
 import { useCompletedCasesQuery } from "../../../../model/queries/useCompletedCasesQuery";
 import { resolveDataState } from "../../../../../../../../shared/helpers/resolveDataState";
 import { MedViewCompletedCasesTableHeader } from "./MedViewCompletedCasesTableHeader";
+import { MedViewCompletedCasesExport } from "../export/MedViewCompletedCasesExport";
 import { Divider } from "../../../../../../../../components/ui/Divider/Divider";
 import { DataState } from "../../../../../../../../shared/ui/DataState/DataState";
 
@@ -76,6 +77,12 @@ const MedViewCompletedCasesTable = () => {
         onRowsPerPageChange={onRowsPerPageChange}
         disabled={isFetching}
         isLoading={isLoading}
+        exportAction={appliedFilters !== null && registerType !== null && (
+          <MedViewCompletedCasesExport
+            appliedFilters={appliedFilters}
+            registerType={registerType}
+          />
+        )}
       />
       <Divider />
 
