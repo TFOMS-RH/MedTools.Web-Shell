@@ -32,6 +32,14 @@ export default defineConfig({
         target: "http://localhost:8010",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/settlements/, "/api")
+      },
+      "/acts-reconcile": {
+        target: "http://localhost:8011",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/acts-reconcile/, ''), 
+        headers: {
+          'X-Forwarded-Prefix': '/acts-reconcile',
+        }     
       }
     },
   },

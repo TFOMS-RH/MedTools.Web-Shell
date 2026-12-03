@@ -14,6 +14,7 @@ import { HTNotistackProvider } from "../modules/healthTrack/ui/HTNotistackProvid
 import { AuthSession } from "../modules/auth/components/AuthSession";
 import { AdminUsers } from "../modules/admin/pages/AdminUsers";
 import { AdminAccessCatalog } from "../modules/admin/pages/AdminAccessCatalog";
+import { ARMain } from "../modules/actsReconcile/pages/ARMain";
 
 import "./styles/global.scss";
 
@@ -53,6 +54,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/rcontrol" element={<RControl />} />
               <Route path="/med-view" element={<MedView />} />
               <Route path="/health-track" element={<HTMain />} />
+              <Route path="/acts-reconcile" element={<ARMain />} />
               {!AdminDemo && (
                 <Route
                   path="/admin"

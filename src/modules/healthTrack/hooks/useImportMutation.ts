@@ -5,10 +5,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { htImportService } from "../api/htImportService";
 
-import {
-  type HTImportFileType,
-  type HTImportRequest,
-  type HTImportResult,
+import { 
+  type HTImportFileType, 
+  type HTImportRequest, 
+  type HTEnqueueResult, 
 } from "../types/htImport";
 
 // ==========================================
@@ -48,7 +48,7 @@ export interface HTImportMutationVars {
 export const useImportMutation = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<HTImportResult, Error, HTImportMutationVars>({
+  return useMutation<HTEnqueueResult, Error, HTImportMutationVars>({
     mutationFn: ({ fileType, request, onProgress }) =>
       htImportService.importFile(fileType, request, onProgress),
 
