@@ -11,7 +11,7 @@ import { HTDocumentsTab } from "../../features/documents/HTDocumentsTab";
 import { HTImportTab } from "../../features/import/HTImportTab";
 import { HTRegisterDnTab } from "../../features/registerDn/HTRegisterDnTab";
 import { HTStatisticsTab } from "../../features/statistics/HTStatisticsTab";
-
+import { HTUserGuide } from "../../ui/HTUserGuide/HTUserGuide";
 import styles from "./styles.module.scss";
 
 const DocumentsDemo = import.meta.env.DEV
@@ -68,9 +68,19 @@ const HTLiveMain = () => {
   return (
     <PageContainer width="wide">
       <section className={styles.mainRoot}>
-        <HTTabCards activeTab={activeTab} onTabChange={handleTabChange} />
-        <section id="ht-section-panel" role="tabpanel" aria-labelledby={"ht-section-tab-" + activeTab}
-          className={styles.tabContent}>{renderTabContent()}</section>
+        <div className={styles.toolbar}>
+          <HTTabCards activeTab={activeTab} onTabChange={handleTabChange} />
+          <HTUserGuide />
+        </div>
+
+        <section
+          id="ht-section-panel"
+          role="tabpanel"
+          aria-labelledby={"ht-section-tab-" + activeTab}
+          className={styles.tabContent}
+        >
+          {renderTabContent()}
+        </section>
       </section>
     </PageContainer>
   );

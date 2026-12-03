@@ -47,6 +47,7 @@ export interface HTDocumentListItem {
   checkedAt: string | null; // ISO 8601
   checkedBy: string | null;
   checkAttempts: number;
+  isEnriched: boolean;
 }
 
 export interface HTDocumentDetails extends HTDocumentListItem {

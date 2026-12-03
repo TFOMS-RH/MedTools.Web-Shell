@@ -13,7 +13,7 @@ import type {
   HTCheckDocumentResultItem,
   HTCheckDocumentsBatchResult,
   HTDocumentDetails,
-  HTDocumentAuditItem, 
+  HTDocumentAuditItem,
   HTDocumentsPagedResult,
   HTDocumentsQueryParams,
   HTDocumentsSummary,
@@ -31,7 +31,6 @@ export const HT_DOCUMENTS_QUERY_KEYS = {
   details: (id: number) =>
     ["ht", "documents", "details", id] as const,
 
-  // 🆕
   audit: (id: number) =>
     ["ht", "documents", "audit", id] as const,
 
@@ -39,7 +38,7 @@ export const HT_DOCUMENTS_QUERY_KEYS = {
 };
 
 // ==========================================
-// QUERY: список документов.
+// QUERY: список документов (с polling для очереди).
 // ==========================================
 export const useDocumentsQuery = (params: HTDocumentsQueryParams) => {
   return useQuery<HTDocumentsPagedResult, Error>({
@@ -47,6 +46,14 @@ export const useDocumentsQuery = (params: HTDocumentsQueryParams) => {
     queryFn: () => htDocumentsService.getDocuments(params),
     placeholderData: (previousData) => previousData,
     staleTime: 30_000,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      if (!data) return false;
+      const hasPending = data.items.some(d => d.status === "Queued" || d.status === "Checking");
+      if (!hasPending) return false;
+      // Останавливаемся, если запросов было больше 20 (защита от вечного поллинга)
+      return query.state.dataUpdateCount > 20 ? false : 3000;
+    },
   });
 };
 
@@ -58,6 +65,16 @@ export const useDocumentsSummaryQuery = () => {
     queryKey: HT_DOCUMENTS_QUERY_KEYS.summary(),
     queryFn: () => htDocumentsService.getSummary(),
     staleTime: 30_000,
+    refetchInterval: (query) => {
+      // Тоже опрашиваем, если есть pending-документы
+      const data = query.state.data;
+      if (!data) return false;
+      const totalPending =
+        data.byStatus.uploaded +
+        data.byStatus.checking +
+        data.byStatus.queued;
+      return totalPending > 0 ? 5000 : false;
+    },
   });
 };
 
@@ -119,26 +136,29 @@ export const useCheckDocumentsBatchMutation = () => {
 };
 
 // ==========================================
-// 🆕 MUTATION: удаление документа.
+// MUTATION: удаление документа.
 // ==========================================
-/**
- * Удалить документ вместе со всеми связанными записями.
- *
- * Каскадное удаление на бэке.
- *
- * После успеха — инвалидирует весь кэш документов.
- *
- * Проверка прав:
- *   - Admin — любой документ.
- *   - MO / SMO — только свои.
- *   - TFOMS — запрещено.
- */
 export const useDeleteDocumentMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, number>({
     mutationFn: (documentId: number) =>
       htDocumentsService.deleteDocument(documentId),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: HT_DOCUMENTS_QUERY_KEYS.all,
+      });
+    },
+  });
+};
+
+export const useEnrichDocumentsMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, number[]>({
+    mutationFn: (documentIds: number[]) =>
+      htDocumentsService.enrichDocumentsBatch(documentIds),
 
     onSuccess: () => {
       queryClient.invalidateQueries({

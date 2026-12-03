@@ -1,28 +1,28 @@
+// ==========================================
+// modules/healthTrack/api/htImportService.ts
+// ==========================================
 import apiClient from "../../../shared/api/client/apiClient";
 import {
   HT_IMPORT_ENDPOINTS,
   type HTImportFileType,
   type HTImportRequest,
-  type HTImportResult,
+  type HTEnqueueResult,
 } from "../types/htImport";
 
 export type HTUploadProgressCallback = (percent: number) => void;
 
 export const htImportService = {
   /**
-   * Загрузить файл на бэк.
+   * Загрузить файл на бэк (постановка в очередь).
    *
-   * @param fileType  Тип файла (GST, GPT, GSM, GPM, GF, PF, DSPN, PROF).
-   * @param request   Объект с файлом, периодом и кодом МО.
-   * @param onProgress Колбэк прогресса (0-100). Опционально.
-   *
-   * @returns HTImportResult — { documentId, recordsCount, warnings[] }
+   * Бэк мгновенно возвращает { documentId, status: "Queued" },
+   * а обработка (парсинг + вставка) идёт в фоне.
    */
   importFile: async (
     fileType: HTImportFileType,
     request: HTImportRequest,
     onProgress?: HTUploadProgressCallback,
-  ): Promise<HTImportResult> => {
+  ): Promise<HTEnqueueResult> => {
     const formData = new FormData();
     formData.append("file", request.file);
     formData.append("period", request.period);
@@ -35,7 +35,7 @@ export const htImportService = {
       throw new Error(`Неизвестный тип файла для импорта: ${fileType}`);
     }
 
-    const response = await apiClient.post<HTImportResult>(endpoint, formData, {
+    const response = await apiClient.post<HTEnqueueResult>(endpoint, formData, {
       headers: {
         "Content-Type": undefined,
       },

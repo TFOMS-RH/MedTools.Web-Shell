@@ -46,7 +46,7 @@ export const HTDocumentsAggregation = () => {
 
   const [gfPeriod, setGfPeriod] = useState("");
   const [gfMoCode, setGfMoCode] = useState("");
-  const [gfFileNumber, setGfFileNumber] = useState("1");
+  //const [gfFileNumber, setGfFileNumber] = useState("1");
 
   const [pfPeriod, setPfPeriod] = useState("");
   const [pfMoCode, setPfMoCode] = useState("");
@@ -100,7 +100,7 @@ export const HTDocumentsAggregation = () => {
     if (gstMoCode.trim()) params.set("moCode", gstMoCode.trim());
     downloadFile(
       "gst",
-      `/health-track/export/gst/aggregated?${params.toString()}`,
+      `/health-track/export/aggregate-to-ffoms/gst?${params.toString()}`,
       `GST_${gstPeriod.replace("-", "")}.zip`,
     );
   };
@@ -111,7 +111,7 @@ export const HTDocumentsAggregation = () => {
     if (gptMoCode.trim()) params.set("moCode", gptMoCode.trim());
     downloadFile(
       "gpt",
-      `/health-track/export/gpt/aggregated?${params.toString()}`,
+      `/health-track/export/aggregate-to-ffoms/gpt?${params.toString()}`,
       `GPT_${gptPeriod.replace("-", "")}.zip`,
     );
   };
@@ -127,7 +127,7 @@ export const HTDocumentsAggregation = () => {
     const params = new URLSearchParams({
       period: gfPeriod,
       moCode,
-      fileNumber: gfFileNumber || "1",
+      fileNumber: "1",
     });
     downloadFile(
       "gf",
@@ -326,14 +326,7 @@ export const HTDocumentsAggregation = () => {
                 value={gfMoCode}
                 onChange={(e) => setGfMoCode(e.currentTarget.value)}
               /></label>
-              <label className={styles.field}><span>Номер файла</span><TextField variant="filled" hiddenLabel size="small" fullWidth sx={documentInputSx} slotProps={{ input: { disableUnderline: true } }}
-                className={`${styles.compactInput} ${styles.fileNumber}`}
-                type="text"
-                placeholder="Пакет"
-                value={gfFileNumber}
-                onChange={(e) => setGfFileNumber(e.currentTarget.value)}
-              /></label>
-              <Button sx={documentButtonSx} variant="contained" size="small" startIcon={<CloudDownloadIcon sx={{ fontSize: 16 }} />}
+                <Button sx={documentButtonSx} variant="contained" size="small" startIcon={<CloudDownloadIcon sx={{ fontSize: 16 }} />}
                 type="button"
 
                 onClick={handleExportGf}
