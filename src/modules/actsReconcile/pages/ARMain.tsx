@@ -8,7 +8,7 @@ export const ARMain = () => {
     <Box
       sx={{
         width: "100%",
-        height: "calc(100vh - 120px)", // Вычитаем высоту вашего хедера
+        height: "calc(100vh - 120px)",
         minHeight: 600,
         position: "relative",
         borderRadius: "var(--mt-radius-card)",

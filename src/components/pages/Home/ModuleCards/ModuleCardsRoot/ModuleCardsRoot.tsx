@@ -23,6 +23,12 @@ const modules = [
     accentColor: "var(--mt-healthtrack-accent)",
     coverBackground: "var(--mt-healthtrack-cover)",
   },
+  {
+    ...projects.ActsReconcile,
+    navigatePath: "/acts-reconcile",
+    accentColor: "#FFA500", 
+    coverBackground: "#FFF8E1",
+  },
 ];
 
 export const ModuleCardsRoot = () => {

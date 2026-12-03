@@ -17,6 +17,11 @@
   "HealthTrack": {
     "DisplayName": "HealthTrack Web",
     "Version": "0.1.0",
-    "Description": "Сервис, который разработал Шеферонске для выполнения задач мне непонятных"
+    "Description": "Веб-сервис информирования застрахованных лиц"
+  },
+  "ActsReconcile": {
+    "DisplayName": "ActsReconcile Web",
+    "Version": "0.1.0",
+    "Description": "Веб-сервис для работы с Актами сверки МТР"
   }
 }
