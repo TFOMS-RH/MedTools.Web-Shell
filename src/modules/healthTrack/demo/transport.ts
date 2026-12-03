@@ -32,6 +32,7 @@ const makeDocuments = (count: number): HTDocumentDetails[] => {
       checkedBy: status === "Ready" || status === "Error" ? "Демонстрационный оператор" : null,
       checkAttempts: status === "Ready" || status === "Error" ? 1 : 0,
       validationErrors: status === "Error" ? "Демонстрационная ошибка валидации: тестовый файл содержит некорректную запись. Реальные медицинские данные не используются." : null,
+      isEnriched: false,
     };
   });
 };
