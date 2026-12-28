@@ -1,8 +1,26 @@
 import { Box, CircularProgress } from "@mui/material";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useAuthStore } from "../../auth/stores/authStore";
 
 export const ARMain = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  const accessToken = useAuthStore(
+    (state: { accessToken: string | null }) => state.accessToken,
+  );
+
+  const handleIframeLoad = () => {
+    setIsLoading(false);
+
+    if (accessToken && iframeRef.current?.contentWindow) {
+      console.log("MedTools: Отправка токена в iframe...");
+      iframeRef.current.contentWindow.postMessage(
+        { type: "AUTH_TOKEN", token: accessToken },
+        "*",
+      );
+    }
+  };
 
   return (
     <Box
@@ -31,9 +49,10 @@ export const ARMain = () => {
           <CircularProgress />
         </Box>
       )}
-      
+
       <iframe
-        src="/acts-reconcile" // Прокси в Vite перенаправит на localhost:8011
+        ref={iframeRef}
+        src="/acts-reconcile"
         title="Акты сверки МТР"
         style={{
           width: "100%",
@@ -41,7 +60,7 @@ export const ARMain = () => {
           border: "none",
           display: isLoading ? "none" : "block",
         }}
-        onLoad={() => setIsLoading(false)}
+        onLoad={handleIframeLoad}
       />
     </Box>
   );

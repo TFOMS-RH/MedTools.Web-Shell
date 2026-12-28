@@ -10,29 +10,38 @@ const modules = [
     navigatePath: "/rcontrol",
     accentColor: "#24876D",
     coverBackground: "#E5F4EE",
+    requiredPermission: null,
   },
   {
     ...projects.MedView,
     navigatePath: "/med-view",
     accentColor: "#7654B8",
     coverBackground: "#EEE8FC",
+    requiredPermission: null,
   },
   {
     ...projects.HealthTrack,
     navigatePath: "/health-track",
     accentColor: "var(--mt-healthtrack-accent)",
     coverBackground: "var(--mt-healthtrack-cover)",
+    requiredPermission: "healthtrack.access",
   },
   {
     ...projects.ActsReconcile,
-    navigatePath: "/acts-reconcile",
+    navigatePath: "/modules/acts-reconcile",
     accentColor: "#FFA500", 
     coverBackground: "#FFF8E1",
+    requiredPermission: "acts_reconcile.access",
   },
 ];
 
 export const ModuleCardsRoot = () => {
   const permissions = useAuthStore((state) => state.permissions);
+
+  const visibleModules = modules.filter(
+    (mod) => !mod.requiredPermission || permissions.includes(mod.requiredPermission)
+  );
+
   const adminPath = [
     {
       path: "/admin/users",
@@ -55,7 +64,7 @@ export const ModuleCardsRoot = () => {
 
   return (
     <section className={styles.modulesGroup}>
-      {modules.map((module) => (
+      {visibleModules.map((module) => (
         <ModuleCard
           key={module.navigatePath}
           displayName={module.DisplayName}
