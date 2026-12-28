@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Home } from "../components/pages/Home/Home";
 import { Login } from "../components/pages/Login/Login";
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { PlainLayout } from "../components/layouts/PlainLayout/PlainLayout";
 import { RControl } from "../modules/rControl/pages/RControl";
 import { MedView } from "../modules/medView/pages/MedView";
@@ -15,6 +15,7 @@ import { AuthSession } from "../modules/auth/components/AuthSession";
 import { AdminUsers } from "../modules/admin/pages/AdminUsers";
 import { AdminAccessCatalog } from "../modules/admin/pages/AdminAccessCatalog";
 import { ARMain } from "../modules/actsReconcile/pages/ARMain";
+import { RequireAuth } from "../modules/auth/components/RequireAuth";
 
 import "./styles/global.scss";
 
@@ -27,34 +28,23 @@ createRoot(document.getElementById("root")!).render(
     <HTNotistackProvider>
       <BrowserRouter>
         <Routes>
-          {AdminDemo && (
-            <Route element={<MainLayout />}>
-              <Route
-                path="/admin"
-                element={
-                  <Suspense fallback={null}>
-                    <AdminDemo />
-                  </Suspense>
-                }
-              />
-            </Route>
-          )}
+          <Route element={<PlainLayout />}>
+            <Route path="/login" element={<Login />} />
+          </Route>
           <Route
             element={
               <AuthSession>
-                <Outlet />
+                <RequireAuth />
               </AuthSession>
             }
           >
-            <Route element={<PlainLayout />}>
-              <Route path="/login" element={<Login />} />
-            </Route>
             <Route element={<MainLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/rcontrol" element={<RControl />} />
               <Route path="/med-view" element={<MedView />} />
               <Route path="/health-track" element={<HTMain />} />
               <Route path="/acts-reconcile" element={<ARMain />} />
+              
               {!AdminDemo && (
                 <Route
                   path="/admin"

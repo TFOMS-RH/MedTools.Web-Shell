@@ -2,19 +2,17 @@ import { Box, CircularProgress } from "@mui/material";
 import { useState, useRef, useEffect } from "react";
 import { useAuthStore } from "../../auth/stores/authStore"; 
 
+
 export const ARMain = () => {
   const [isLoading, setIsLoading] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   
-  // Типизируем state (если ругается, что any)
   const accessToken = useAuthStore((state: { accessToken: string | null }) => state.accessToken);
 
   useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
+    if (window.location.pathname !== "/acts-reconcile") {
+      window.history.replaceState(null, "", "/acts-reconcile");
+    }
   }, []);
 
   const handleIframeLoad = () => {

@@ -36,7 +36,8 @@ export default defineConfig({
       "/acts-reconcile": {
         target: "http://localhost:8011",
         changeOrigin: true,
-       // rewrite: (path) => path.replace(/^\/acts-reconcile/, ''), 
+        rewrite: (path) => path.replace(/^\/acts-reconcile/, ''),
+        cookieDomainRewrite: "localhost", 
         headers: {
           'X-Forwarded-Prefix': '/acts-reconcile',
         }     
