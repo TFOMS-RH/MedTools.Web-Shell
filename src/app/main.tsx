@@ -15,7 +15,6 @@ import { AuthSession } from "../modules/auth/components/AuthSession";
 import { AdminUsers } from "../modules/admin/pages/AdminUsers";
 import { AdminAccessCatalog } from "../modules/admin/pages/AdminAccessCatalog";
 import { ARMain } from "../modules/actsReconcile/pages/ARMain";
-import { RequireAuth } from "../modules/auth/components/RequireAuth";
 
 import { AppearanceProvider } from "./AppearanceProvider";
 
@@ -33,35 +32,33 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/login" element={<Login />} />
             </Route>
             <Route
-              // element={
-              //   <AuthSession>
-              //     <RequireAuth />
-              //   </AuthSession>
-              // }
+              element={
+                <AuthSession>
+                  <MainLayout />
+                </AuthSession>
+              }
             >
-              <Route element={<MainLayout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/rcontrol" element={<RControl />} />
-                <Route path="/med-view" element={<MedView />} />
-                <Route path="/health-track" element={<HTMain />} />
-                <Route path="/modules/acts-reconcile" element={<ARMain />} />
+              <Route path="/" element={<Home />} />
+              <Route path="/rcontrol" element={<RControl />} />
+              <Route path="/med-view" element={<MedView />} />
+              <Route path="/health-track" element={<HTMain />} />
+              <Route path="/modules/acts-reconcile" element={<ARMain />} />
 
-                {!AdminDemo && (
-                  <Route
-                    path="/admin"
-                    element={<Navigate to="/admin/users" replace />}
-                  />
-                )}
-                <Route path="/admin/users" element={<AdminUsers />} />
+              {!AdminDemo && (
                 <Route
-                  path="/admin/roles"
-                  element={<AdminAccessCatalog kind="role" />}
+                  path="/admin"
+                  element={<Navigate to="/admin/users" replace />}
                 />
-                <Route
-                  path="/admin/permissions"
-                  element={<AdminAccessCatalog kind="permission" />}
-                />
-              </Route>
+              )}
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route
+                path="/admin/roles"
+                element={<AdminAccessCatalog kind="role" />}
+              />
+              <Route
+                path="/admin/permissions"
+                element={<AdminAccessCatalog kind="permission" />}
+              />
             </Route>
           </Routes>
         </BrowserRouter>
