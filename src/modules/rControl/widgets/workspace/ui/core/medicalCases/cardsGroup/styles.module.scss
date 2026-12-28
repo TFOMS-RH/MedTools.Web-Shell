@@ -42,7 +42,7 @@
   }
 
   &.selected {
-    background: #f0f8f4;
+    background: var(--mt-rcontrol-subtle);
 
     &::before {
       position: absolute;
@@ -55,7 +55,7 @@
     }
 
     &:hover {
-      background: #f0f8f4;
+      background: var(--mt-rcontrol-subtle);
     }
   }
 

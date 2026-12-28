@@ -8,7 +8,7 @@ const CategoryFallback = () => {
         <CircularProgress
           size={30}
           aria-label="Загрузка категории ..."
-          sx={{ color: "black" }}
+          sx={{ color: "var(--text-primary)" }}
         />
       </div>
       <p className={styles.loaderText}>Пытаемся отобразить категорию ... </p>

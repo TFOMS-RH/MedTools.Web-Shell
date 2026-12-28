@@ -79,8 +79,8 @@
 .fields dt, .records dt { color: var(--mt-text-secondary); font-size: var(--fs-caption); line-height: 1.5; }
 .fields dd { margin: var(--mt-space-1) 0 0; line-height: 1.5; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .fullWidth { grid-column: 1 / -1; }
-.validYes { color: #1a7f37; }
-.validNo { color: #b91c1c; }
+.validYes { color: var(--mt-success); }
+.validNo { color: var(--mt-danger); }
 .records {
   display: flex;
   flex-wrap: wrap;
@@ -94,7 +94,7 @@
 }
 .validationErrors {
   margin: 0;
-  color: #b91c1c;
+  color: var(--mt-danger);
   font-family: Consolas, Monaco, monospace;
   font-size: var(--mt-font-body);
   line-height: 1.5;
@@ -102,7 +102,7 @@
   overflow-wrap: anywhere;
 }
 .loadingBlock { display: flex; align-items: center; gap: var(--mt-space-3); padding: var(--mt-space-5) 0; color: var(--mt-text-secondary); }
-.errorBlock { margin: 0; padding: var(--mt-space-4); border-radius: var(--mt-radius-inner); background: var(--red-opacity); color: #b91c1c; line-height: 1.5; overflow-wrap: anywhere; }
+.errorBlock { margin: 0; padding: var(--mt-space-4); border-radius: var(--mt-radius-inner); background: var(--red-opacity); color: var(--mt-danger); line-height: 1.5; overflow-wrap: anywhere; }
 .footer {
   display: flex;
   flex-shrink: 0;

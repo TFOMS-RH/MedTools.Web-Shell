@@ -8,15 +8,15 @@ const modules = [
   {
     ...projects.RControl,
     navigatePath: "/rcontrol",
-    accentColor: "#24876D",
-    coverBackground: "#E5F4EE",
+    accentColor: "var(--mt-rcontrol-accent)",
+    coverBackground: "var(--mt-rcontrol-cover)",
     requiredPermission: null,
   },
   {
     ...projects.MedView,
     navigatePath: "/med-view",
-    accentColor: "#7654B8",
-    coverBackground: "#EEE8FC",
+    accentColor: "var(--mt-medview-accent)",
+    coverBackground: "var(--mt-medview-cover)",
     requiredPermission: null,
   },
   {
@@ -29,8 +29,8 @@ const modules = [
   {
     ...projects.ActsReconcile,
     navigatePath: "/modules/acts-reconcile",
-    accentColor: "#FFA500", 
-    coverBackground: "#FFF8E1",
+    accentColor: "var(--mt-acts-accent)",
+    coverBackground: "var(--mt-acts-cover)",
     requiredPermission: "acts_reconcile.access",
   },
 ];

@@ -31,11 +31,11 @@ interface HTStatisticsByAgeProps {
 // Цвет для группы (fallback, если нет в карте).
 // ==========================================
 const FALLBACK_COLORS = [
-  "#1a4fbf",
-  "#1a7f37",
-  "#996600",
-  "#b91c1c",
-  "#6633cc",
+  "var(--mt-info)",
+  "var(--mt-success)",
+  "var(--mt-warning)",
+  "var(--mt-danger)",
+  "var(--mt-purple)",
 ];
 
 const formatAgeLabel = (group: string) => /^\d+([-–]\d+|\+)$/.test(group) ? group + " лет" : group;

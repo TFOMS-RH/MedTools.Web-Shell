@@ -122,13 +122,13 @@ export const HT_AUDIT_ACTION_COLORS: Record<
   string,
   { bg: string; color: string }
 > = {
-  IMPORT: { bg: "#e0edff", color: "#1a4fbf" },
-  CHECK: { bg: "#e6f7ec", color: "#1a7f37" },
-  DELETE: { bg: "var(--red-opacity)", color: "#b91c1c" },
-  EXPORT: { bg: "#fff3d6", color: "#996600" },
+  IMPORT: { bg: "var(--mt-info-soft)", color: "var(--mt-info)" },
+  CHECK: { bg: "var(--mt-success-soft)", color: "var(--mt-success)" },
+  DELETE: { bg: "var(--red-opacity)", color: "var(--mt-danger)" },
+  EXPORT: { bg: "var(--mt-warning-soft)", color: "var(--mt-warning)" },
   LOGIN: { bg: "var(--gray-200)", color: "var(--gray-900)" },
   LOGOUT: { bg: "var(--gray-200)", color: "var(--gray-900)" },
-  AGGREGATE: { bg: "#f0e8ff", color: "#6633cc" },
+  AGGREGATE: { bg: "var(--mt-purple-soft)", color: "var(--mt-purple)" },
 };
 
 /** Цвета по умолчанию — если тип действия неизвестен. */
@@ -247,11 +247,11 @@ export const HT_STATUS_COLORS: Record<
   HTDocumentStatus,
   { bg: string; color: string }
 > = {
-  Uploaded: { bg: "var(--blue-opacity)", color: "#0064a4" },
+  Uploaded: { bg: "var(--blue-opacity)", color: "var(--mt-upload)" },
   Checking: { bg: "var(--gray-200)", color: "var(--gray-900)" },
-  Ready: { bg: "#e6f7ec", color: "#1a7f37" },
-  Error: { bg: "var(--red-opacity)", color: "#b91c1c" },
-  Queued: { bg: "var(--violet-opacity)", color: "#7a1ba8" },
+  Ready: { bg: "var(--mt-success-soft)", color: "var(--mt-success)" },
+  Error: { bg: "var(--red-opacity)", color: "var(--mt-danger)" },
+  Queued: { bg: "var(--violet-opacity)", color: "var(--mt-queued)" },
 };
 
 // Русские названия типов файлов (короткие, для UI).
@@ -271,14 +271,14 @@ export const HT_FILE_TYPE_COLORS: Record<
   HTDocumentFileType,
   { bg: string; color: string }
 > = {
-  GST: { bg: "#e0edff", color: "#1a4fbf" },
-  GPT: { bg: "#f0e8ff", color: "#6633cc" },
-  GSM: { bg: "#e0edff", color: "#1a4fbf" },
-  GPM: { bg: "#f0e8ff", color: "#6633cc" },
-  GF: { bg: "#fff3d6", color: "#996600" },
-  PF: { bg: "#e0f5ff", color: "#006699" },
-  DSPN: { bg: "#fce8f3", color: "#a41d68" },
-  PROF: { bg: "#fce8e8", color: "#a42d2d" },
+  GST: { bg: "var(--mt-info-soft)", color: "var(--mt-info)" },
+  GPT: { bg: "var(--mt-purple-soft)", color: "var(--mt-purple)" },
+  GSM: { bg: "var(--mt-info-soft)", color: "var(--mt-info)" },
+  GPM: { bg: "var(--mt-purple-soft)", color: "var(--mt-purple)" },
+  GF: { bg: "var(--mt-warning-soft)", color: "var(--mt-warning)" },
+  PF: { bg: "var(--mt-teal-soft)", color: "var(--mt-teal)" },
+  DSPN: { bg: "var(--mt-pink-soft)", color: "var(--mt-pink)" },
+  PROF: { bg: "var(--mt-danger-soft)", color: "var(--mt-danger-strong)" },
 };
 
 // Хелпер: проверить, можно ли проверить документ.

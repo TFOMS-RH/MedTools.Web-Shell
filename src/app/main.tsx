@@ -17,7 +17,7 @@ import { AdminAccessCatalog } from "../modules/admin/pages/AdminAccessCatalog";
 import { ARMain } from "../modules/actsReconcile/pages/ARMain";
 import { RequireAuth } from "../modules/auth/components/RequireAuth";
 
-import "./styles/global.scss";
+import { AppearanceProvider } from "./AppearanceProvider";
 
 const AdminDemo = import.meta.env.DEV
   ? lazy(() => import("../modules/admin/demo/AdminDemoRoute"))
@@ -25,45 +25,47 @@ const AdminDemo = import.meta.env.DEV
 
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={queryClient}>
-    <HTNotistackProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<PlainLayout />}>
-            <Route path="/login" element={<Login />} />
-          </Route>
-          <Route
-            element={
-              <AuthSession>
-                <RequireAuth />
-              </AuthSession>
-            }
-          >
-            <Route element={<MainLayout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/rcontrol" element={<RControl />} />
-              <Route path="/med-view" element={<MedView />} />
-              <Route path="/health-track" element={<HTMain />} />
-              <Route path="/modules/acts-reconcile" element={<ARMain />} />
-              
-              {!AdminDemo && (
-                <Route
-                  path="/admin"
-                  element={<Navigate to="/admin/users" replace />}
-                />
-              )}
-              <Route path="/admin/users" element={<AdminUsers />} />
-              <Route
-                path="/admin/roles"
-                element={<AdminAccessCatalog kind="role" />}
-              />
-              <Route
-                path="/admin/permissions"
-                element={<AdminAccessCatalog kind="permission" />}
-              />
+    <AppearanceProvider>
+      <HTNotistackProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<PlainLayout />}>
+              <Route path="/login" element={<Login />} />
             </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </HTNotistackProvider>
+            <Route
+              // element={
+              //   <AuthSession>
+              //     <RequireAuth />
+              //   </AuthSession>
+              // }
+            >
+              <Route element={<MainLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/rcontrol" element={<RControl />} />
+                <Route path="/med-view" element={<MedView />} />
+                <Route path="/health-track" element={<HTMain />} />
+                <Route path="/modules/acts-reconcile" element={<ARMain />} />
+
+                {!AdminDemo && (
+                  <Route
+                    path="/admin"
+                    element={<Navigate to="/admin/users" replace />}
+                  />
+                )}
+                <Route path="/admin/users" element={<AdminUsers />} />
+                <Route
+                  path="/admin/roles"
+                  element={<AdminAccessCatalog kind="role" />}
+                />
+                <Route
+                  path="/admin/permissions"
+                  element={<AdminAccessCatalog kind="permission" />}
+                />
+              </Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </HTNotistackProvider>
+    </AppearanceProvider>
   </QueryClientProvider>,
 );

@@ -118,6 +118,53 @@
   }
 }
 
+.appearance {
+  margin-left: auto;
+}
+
+.settings:global(.MuiPaper-root) {
+  display: grid;
+  gap: var(--mt-space-4);
+  width: 18rem;
+  box-sizing: border-box;
+  padding: var(--mt-space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--mt-radius-card);
+  background: var(--mt-surface);
+  color: var(--mt-text-primary);
+  font: var(--mt-font-body) var(--mt-font-family);
+
+  button {
+    gap: var(--mt-space-2);
+    text-transform: none;
+    font-family: inherit;
+    border-radius: var(--mt-radius-control);
+  }
+
+  :global(.MuiToggleButtonGroup-root) {
+    background: var(--mt-surface-subtle);
+    padding: var(--mt-space-1);
+    border-radius: var(--mt-radius-inner);
+    box-sizing: border-box;
+
+    button {
+      border: none;
+      color: var(--mt-text-secondary);
+
+      &:global(.Mui-selected) {
+        background: var(--mt-surface);
+        color: var(--mt-text-primary);
+      }
+    }
+  }
+}
+
+.contrast {
+  display: flex;
+  justify-content: space-between;
+}
+
+.appearance,
 .avatar {
   display: grid;
   place-items: center;
@@ -153,6 +200,7 @@
 
 .brand:focus-visible,
 .loginButton:focus-visible,
+.appearance:focus-visible,
 .avatar:focus-visible {
   outline: 2px solid var(--mt-text-primary);
   outline-offset: 3px;

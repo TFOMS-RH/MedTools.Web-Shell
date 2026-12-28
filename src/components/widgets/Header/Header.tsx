@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { AppearanceSettings } from "./AppearanceSettings";
 import styles from "./styles.module.scss";
 
 interface HeaderProps {
@@ -37,6 +38,7 @@ export const Header = ({
           )}
         </div>
 
+        <AppearanceSettings />
         {isAuthenticated ? (
           <button
             type="button"
