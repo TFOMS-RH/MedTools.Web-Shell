@@ -28,20 +28,20 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/health-track/, "/api"),
       },
-      "/api/settlements":{
+      "/api/settlements": {
         target: "http://localhost:8010",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/settlements/, "/api")
+        rewrite: (path) => path.replace(/^\/api\/settlements/, "/api"),
       },
       "/acts-reconcile": {
-        target: "http://localhost:8011",
+        target: "http://192.168.1.120:8011",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/acts-reconcile/, ''),
-        cookieDomainRewrite: "localhost", 
+        rewrite: (path) => path.replace(/^\/acts-reconcile/, ""),
+        cookieDomainRewrite: "localhost",
         headers: {
-          'X-Forwarded-Prefix': '/acts-reconcile',
-        }     
-      }
+          "X-Forwarded-Prefix": "/acts-reconcile",
+        },
+      },
     },
   },
 });

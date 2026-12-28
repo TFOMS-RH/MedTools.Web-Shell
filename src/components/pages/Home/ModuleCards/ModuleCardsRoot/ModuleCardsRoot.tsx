@@ -28,7 +28,7 @@ const modules = [
   },
   {
     ...projects.ActsReconcile,
-    navigatePath: "/acts-reconcile",
+    navigatePath: "/modules/acts-reconcile",
     accentColor: "#FFA500", 
     coverBackground: "#FFF8E1",
     requiredPermission: "acts_reconcile.access",

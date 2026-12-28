@@ -43,7 +43,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/rcontrol" element={<RControl />} />
               <Route path="/med-view" element={<MedView />} />
               <Route path="/health-track" element={<HTMain />} />
-              <Route path="/acts-reconcile" element={<ARMain />} />
+              <Route path="/modules/acts-reconcile" element={<ARMain />} />
               
               {!AdminDemo && (
                 <Route
