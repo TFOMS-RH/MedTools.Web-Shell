@@ -19,7 +19,7 @@ export const MainLayout = () => {
   };
 
   return (
-    <div className={styles.appRoot}>
+    <div className={isHome ? `${styles.appRoot} ${styles.home}` : styles.appRoot}>
       <Header
         currentModule={currentModule}
         isAuthenticated={isAuthenticated}
