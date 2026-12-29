@@ -72,7 +72,7 @@ export const HTImportResultCard = ({
       {result.status === "success" && (
         <>
           <div className={styles.queueBlock}>
-            <ScheduleIcon sx={{ fontSize: 20, color: "#996600" }} />
+            <ScheduleIcon sx={{ fontSize: 20, color: "var(--mt-warning)" }} />
             <span>
               Обработка идёт в фоне. Отслеживайте статус в разделе
               «Документы» — он обновится автоматически.
@@ -109,7 +109,7 @@ export const HTImportResultCard = ({
               >
                 Перейти к документу
                 <ChevronRightIcon
-                  sx={{ fontSize: 18, color: "var(--white)" }}
+                  sx={{ fontSize: 18, color: "inherit" }}
                 />
               </Button>
             )}
@@ -144,7 +144,7 @@ export const HTImportResultCard = ({
               size="small"
               onClick={onRetry}
             >
-              <RefreshIcon sx={{ fontSize: 18, color: "var(--white)" }} />
+              <RefreshIcon sx={{ fontSize: 18, color: "inherit" }} />
               Попробовать снова
             </Button>
           </div>

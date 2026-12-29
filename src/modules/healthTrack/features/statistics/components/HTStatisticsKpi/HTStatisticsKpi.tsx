@@ -41,13 +41,13 @@ const TILES: KpiTile[] = [
     key: "patientsActive",
     label: "На учёте",
     icon: <CheckCircleOutlinedIcon sx={{ fontSize: 22 }} />,
-    accent: "#1a7f37",
+    accent: "var(--mt-success)",
   },
   {
     key: "patientsClosed",
     label: "Снято с учёта",
     icon: <PersonOffOutlinedIcon sx={{ fontSize: 22 }} />,
-    accent: "#996600",
+    accent: "var(--mt-warning)",
   },
   {
     key: "documentsTotal",
@@ -59,7 +59,7 @@ const TILES: KpiTile[] = [
     key: "documentsReady",
     label: "Готово документов",
     icon: <TaskAltOutlinedIcon sx={{ fontSize: 22 }} />,
-    accent: "#1a7f37",
+    accent: "var(--mt-success)",
   },
   {
     key: "recordsTotal",

@@ -1,20 +1,21 @@
 import { Link } from "react-router";
+import type { AuthUser } from "../../../modules/auth/types/AuthUser";
+import { AccountMenu } from "./AccountMenu";
+import { AppearanceSettings } from "./AppearanceSettings";
 import styles from "./styles.module.scss";
 
 interface HeaderProps {
   variant?: "home" | "workspace";
   currentModule?: string | null;
-  isAuthenticated: boolean;
+  user: AuthUser | null;
   onLogin: () => void;
-  userName?: string;
 }
 
 export const Header = ({
   variant = "home",
   currentModule,
-  isAuthenticated,
+  user,
   onLogin,
-  userName,
 }: HeaderProps) => {
   return (
     <header
@@ -37,14 +38,9 @@ export const Header = ({
           )}
         </div>
 
-        {isAuthenticated ? (
-          <button
-            type="button"
-            className={styles.avatar}
-            aria-label="Открыть меню пользователя"
-          >
-            {userName?.slice(0, 2).toUpperCase() ?? "U"}
-          </button>
+        <AppearanceSettings />
+        {user ? (
+          <AccountMenu user={user} />
         ) : (
           <button
             type="button"

@@ -2,7 +2,7 @@
 .event { display: flex; min-width: 0; gap: var(--mt-space-3); }
 .marker { display: flex; flex-direction: column; align-items: center; width: 12px; flex-shrink: 0; padding-top: 8px; }
 .dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--mt-text-tertiary); }
-.dotError { background: #b91c1c; }
+.dotError { background: var(--mt-danger); }
 .line { flex: 1; width: 1px; background: var(--mt-surface-subtle); margin-block: var(--mt-space-1); }
 .event:last-child .line { display: none; }
 .eventContent { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: var(--mt-space-2); padding-bottom: var(--mt-space-6); }
@@ -14,7 +14,7 @@
 .userName { font-size: var(--mt-font-body); color: var(--mt-text-primary); font-weight: var(--fw-semibold); line-height: 1.5; overflow-wrap: anywhere; }
 .userRole { color: var(--mt-text-secondary); font-size: var(--fs-caption); overflow-wrap: anywhere; }
 .detail { margin: 0; color: var(--mt-text-secondary); font-size: var(--mt-font-body); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.errorText { margin: 0; color: #b91c1c; font-size: var(--mt-font-body); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.errorText { margin: 0; color: var(--mt-danger); font-size: var(--mt-font-body); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message { display: flex; flex-direction: column; gap: var(--mt-space-2); padding: var(--mt-space-4); border-radius: var(--mt-radius-inner); background: var(--mt-canvas); color: var(--mt-text-secondary); font-size: var(--mt-font-body); line-height: 1.5; }
 .messageHint { font-size: var(--fs-caption); }
-.errorMessage { padding: var(--mt-space-4); border-radius: var(--mt-radius-inner); background: var(--red-opacity); color: #b91c1c; font-size: var(--mt-font-body); line-height: 1.5; }
+.errorMessage { padding: var(--mt-space-4); border-radius: var(--mt-radius-inner); background: var(--red-opacity); color: var(--mt-danger); font-size: var(--mt-font-body); line-height: 1.5; }

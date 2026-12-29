@@ -118,6 +118,137 @@
   }
 }
 
+.appearance {
+  margin-left: auto;
+}
+
+.settings:global(.MuiPaper-root),
+.account:global(.MuiPaper-root),
+.profile:global(.MuiPaper-root) {
+  box-sizing: border-box;
+  border: 1px solid var(--border-default);
+  border-radius: var(--mt-radius-card);
+  background: var(--mt-surface);
+  color: var(--mt-text-primary);
+  font: var(--mt-font-body) var(--mt-font-family);
+}
+
+.settings:global(.MuiPaper-root) {
+  display: grid;
+  gap: var(--mt-space-4);
+  width: 18rem;
+  padding: var(--mt-space-5);
+
+  button {
+    gap: var(--mt-space-2);
+    text-transform: none;
+    font-family: inherit;
+    border-radius: var(--mt-radius-control);
+  }
+
+  :global(.MuiToggleButtonGroup-root) {
+    background: var(--mt-surface-subtle);
+    padding: var(--mt-space-1);
+    border-radius: var(--mt-radius-inner);
+    box-sizing: border-box;
+
+    button {
+      border: none;
+      color: var(--mt-text-secondary);
+
+      &:global(.Mui-selected) {
+        background: var(--mt-surface);
+        color: var(--mt-text-primary);
+      }
+    }
+  }
+}
+
+.contrast {
+  display: flex;
+  justify-content: space-between;
+}
+
+.account:global(.MuiPaper-root) {
+  width: 20rem;
+  padding: var(--mt-space-2);
+  margin-top: var(--mt-space-2);
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border-default);
+    margin: var(--mt-space-2);
+  }
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--mt-space-3);
+  padding: var(--mt-space-3) var(--mt-space-1) var(--mt-space-4);
+  margin: 0 var(--mt-space-2) var(--mt-space-2);
+  border-bottom: 1px solid var(--border-default);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  p {
+    color: var(--mt-text-secondary);
+  }
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--mt-space-3);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--mt-space-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--mt-radius-control);
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  svg {
+    color: var(--mt-text-secondary);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mt-surface-subtle);
+  }
+}
+
+.profile:global(.MuiPaper-root) {
+  width: 24rem;
+  padding: var(--mt-space-5);
+  overflow-wrap: anywhere;
+
+  dl {
+    margin: 0;
+  }
+
+  dt {
+    margin-top: var(--mt-space-4);
+    color: var(--mt-text-secondary);
+  }
+
+  dd {
+    margin: var(--mt-space-1) 0 0;
+  }
+}
+
+.profileTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.initials,
+.appearance,
 .avatar {
   display: grid;
   place-items: center;
@@ -135,7 +266,10 @@
   font-family: var(--mt-font-family);
   font-size: var(--mt-font-body);
   font-weight: 600;
+}
 
+.appearance,
+.avatar {
   cursor: pointer;
 
   transition:
@@ -153,6 +287,7 @@
 
 .brand:focus-visible,
 .loginButton:focus-visible,
+.appearance:focus-visible,
 .avatar:focus-visible {
   outline: 2px solid var(--mt-text-primary);
   outline-offset: 3px;

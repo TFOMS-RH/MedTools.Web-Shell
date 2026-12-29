@@ -14,3 +14,26 @@ export const adminPermissions = {
   readPermissions: "identity.permissions.read",
   createPermissions: "identity.permissions.create",
 } as const;
+
+const sections = [
+  {
+    to: "/admin/users",
+    label: "Пользователи",
+    permissions: [adminPermissions.readUsers, adminPermissions.createUsers],
+  },
+  {
+    to: "/admin/roles",
+    label: "Роли",
+    permissions: [adminPermissions.readRoles, adminPermissions.createRoles],
+  },
+  {
+    to: "/admin/permissions",
+    label: "Разрешения",
+    permissions: [adminPermissions.readPermissions, adminPermissions.createPermissions],
+  },
+];
+
+export const getAvailableAdminSections = (permissions: string[]) =>
+  sections.filter((section) =>
+    section.permissions.some((permission) => permissions.includes(permission)),
+  );

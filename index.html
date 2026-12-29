@@ -2,6 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply preferences before the stylesheet and React's first render.
+      try {
+        const saved = JSON.parse(localStorage.getItem("medtools.appearance") || "{}");
+        const root = document.documentElement;
+        if (saved?.mode === "dark") root.dataset.theme = "dark";
+        if (Number.isFinite(saved?.contrast)) {
+          const contrast = Math.max(0, Math.min(100, Math.round(saved.contrast)));
+          root.toggleAttribute("data-contrast", contrast > 0);
+          root.style.setProperty("--mt-contrast", contrast + "%");
+        }
+      } catch {
+        // Storage can be blocked or contain invalid JSON.
+      }
+    </script>
+    <link rel="stylesheet" href="/src/app/styles/global.scss" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>medtools-view</title>

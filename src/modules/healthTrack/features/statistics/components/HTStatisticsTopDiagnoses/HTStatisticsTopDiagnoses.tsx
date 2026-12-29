@@ -122,7 +122,7 @@ export const HTStatisticsTopDiagnoses = ({
 
               <Tooltip
                 content={<CustomTooltip />}
-                cursor={{ fill: "rgba(0,0,0,0.04)" }}
+                cursor={{ fill: "var(--mt-chart-hover)" }}
               />
 
               <Bar

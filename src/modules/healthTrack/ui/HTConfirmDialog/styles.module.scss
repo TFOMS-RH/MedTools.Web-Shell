@@ -13,7 +13,7 @@
   border: none;
   border-radius: var(--radius-l);
   background: color-mix(in srgb, var(--mt-healthtrack-accent) 90%, var(--mt-text-primary));
-  color: var(--white);
+  color: var(--mt-surface);
 
   font-family: var(--inter);
   font-size: var(--fs-body1);
@@ -43,6 +43,7 @@
 // Вариант "danger" — красная кнопка.
 // ==========================================
 .danger {
+  color: var(--white);
   background: #b91c1c;
 }
 

@@ -8,7 +8,6 @@ export const MainLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const isAuthenticated = user !== null;
   const currentModule = resolveCurrentModule(location.pathname);
 
   const isHome = location.pathname === "/";
@@ -19,12 +18,11 @@ export const MainLayout = () => {
   };
 
   return (
-    <div className={styles.appRoot}>
+    <div className={isHome ? `${styles.appRoot} ${styles.home}` : styles.appRoot}>
       <Header
         currentModule={currentModule}
-        isAuthenticated={isAuthenticated}
+        user={user}
         onLogin={handleLogin}
-        userName={user?.userName}
       />
 
       <main

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { getAvailableAdminSections } from "../src/modules/admin/model/permissions.ts";
 import {
   buildPermissionRequest,
   buildRoleRequest,
@@ -7,6 +8,20 @@ import {
 } from "../src/modules/admin/model/accessForm.ts";
 
 const empty = { name: "", code: "", description: "" };
+
+test("admin navigation uses the first permitted section in tab order", () => {
+  const paths = (...permissions) =>
+    getAvailableAdminSections(permissions).map((section) => section.to);
+  assert.deepEqual(paths(), []);
+  assert.deepEqual(paths("admin", "identity.organizations.read"), []);
+  assert.deepEqual(paths("identity.permissions.create"), ["/admin/permissions"]);
+  assert.deepEqual(paths("identity.roles.read", "identity.permissions.read"), [
+    "/admin/roles", "/admin/permissions",
+  ]);
+  assert.deepEqual(paths("identity.roles.create", "identity.users.create", "identity.users.read"), [
+    "/admin/users", "/admin/roles",
+  ]);
+});
 
 test("Role creation requires a name and sends only the role contract", () => {
   assert.deepEqual(validateAccessForm("role", empty), {

@@ -110,7 +110,7 @@ export const HTConfirmDialog = ({
           <WarningAmberIcon
             sx={{
               fontSize: 24,
-              color: "#b91c1c",
+              color: "var(--mt-danger)",
               flexShrink: 0,
             }}
           />

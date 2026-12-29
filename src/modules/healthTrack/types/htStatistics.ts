@@ -95,36 +95,36 @@ export const formatStatCompact = (n: number): string => {
  */
 export const HT_CHART_COLORS = {
   // Основные цвета для баров/линий.
-  primary: "#181818",
-  blue: "#1a4fbf",
-  green: "#1a7f37",
-  red: "#b91c1c",
-  yellow: "#996600",
-  violet: "#6633cc",
-  pink: "#a41d68",
-  teal: "#006699",
+  primary: "var(--text-default)",
+  blue: "var(--mt-info)",
+  green: "var(--mt-success)",
+  red: "var(--mt-danger)",
+  yellow: "var(--mt-warning)",
+  violet: "var(--mt-purple)",
+  pink: "var(--mt-pink)",
+  teal: "var(--mt-teal)",
 };
 
 /**
  * Палитра для donut / pie-графиков.
  */
 export const HT_CHART_PALETTE = [
-  "#1a4fbf", // синий
-  "#1a7f37", // зелёный
-  "#996600", // жёлтый
-  "#6633cc", // фиолетовый
-  "#b91c1c", // красный
-  "#006699", // teal
-  "#a41d68", // розовый
+  "var(--mt-info)", // синий
+  "var(--mt-success)", // зелёный
+  "var(--mt-warning)", // жёлтый
+  "var(--mt-purple)", // фиолетовый
+  "var(--mt-danger)", // красный
+  "var(--mt-teal)", // teal
+  "var(--mt-pink)", // розовый
 ];
 
 /**
  * Цвета для возрастных групп (5 штук).
  */
 export const HT_AGE_GROUP_COLORS: Record<string, string> = {
-  "18-30": "#1a4fbf",
-  "31-45": "#1a7f37",
-  "46-60": "#996600",
-  "61-75": "#b91c1c",
-  "76+": "#6633cc",
+  "18-30": "var(--mt-info)",
+  "31-45": "var(--mt-success)",
+  "46-60": "var(--mt-warning)",
+  "61-75": "var(--mt-danger)",
+  "76+": "var(--mt-purple)",
 };

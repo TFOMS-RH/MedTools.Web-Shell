@@ -152,22 +152,22 @@ const getVariantStyles = (
   switch (variant) {
     case "success":
       return {
-        color: "#1a7f37",
+        color: "var(--mt-success)",
         icon: <CheckCircleIcon sx={{ fontSize: 22 }} />,
       };
     case "error":
       return {
-        color: "#b91c1c",
+        color: "var(--mt-danger)",
         icon: <ErrorIcon sx={{ fontSize: 22 }} />,
       };
     case "warning":
       return {
-        color: "#996600",
+        color: "var(--mt-warning)",
         icon: <WarningIcon sx={{ fontSize: 22 }} />,
       };
     case "info":
       return {
-        color: "#1a4fbf",
+        color: "var(--mt-info)",
         icon: <InfoIcon sx={{ fontSize: 22 }} />,
       };
     default:

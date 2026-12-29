@@ -5,6 +5,10 @@
   min-width: 0;
 }
 
+.home {
+  --mt-layout-home-max: 75rem;
+}
+
 .contentRoot {
   flex: 1;
   min-width: 0;
