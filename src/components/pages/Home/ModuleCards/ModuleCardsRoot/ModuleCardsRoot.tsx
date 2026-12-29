@@ -1,32 +1,32 @@
 import { ModuleCard } from "../ModuleCard/ModuleCard";
-import projects from "../../../../../../projects.json";
+import metaModules from "../../../../../../modules.json";
 import styles from "./styles.module.scss";
 import { useAuthStore } from "../../../../../modules/auth/stores/authStore";
 
 const modules = [
   {
-    ...projects.RControl,
+    ...metaModules.RControl,
     navigatePath: "/rcontrol",
     accentColor: "var(--mt-rcontrol-accent)",
     coverBackground: "var(--mt-rcontrol-cover)",
     requiredPermission: null,
   },
   {
-    ...projects.MedView,
+    ...metaModules.MedView,
     navigatePath: "/med-view",
     accentColor: "var(--mt-medview-accent)",
     coverBackground: "var(--mt-medview-cover)",
     requiredPermission: null,
   },
   {
-    ...projects.HealthTrack,
+    ...metaModules.HealthTrack,
     navigatePath: "/health-track",
     accentColor: "var(--mt-healthtrack-accent)",
     coverBackground: "var(--mt-healthtrack-cover)",
     requiredPermission: "healthtrack.access",
   },
   {
-    ...projects.ActsReconcile,
+    ...metaModules.ActsReconcile,
     navigatePath: "/modules/acts-reconcile",
     accentColor: "var(--mt-acts-accent)",
     coverBackground: "var(--mt-acts-cover)",
@@ -38,7 +38,8 @@ export const ModuleCardsRoot = () => {
   const permissions = useAuthStore((state) => state.permissions);
 
   const visibleModules = modules.filter(
-    (mod) => !mod.requiredPermission || permissions.includes(mod.requiredPermission)
+    (mod) =>
+      !mod.requiredPermission || permissions.includes(mod.requiredPermission),
   );
 
   return (
